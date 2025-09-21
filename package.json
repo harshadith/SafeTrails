@@ -1,0 +1,7 @@
+{
+  "dependencies": {
+    "@types/leaflet.heat": "^0.2.5",
+    "leaflet.heat": "^0.2.0",
+    "react-leaflet-heatmap-layer": "^2.0.0"
+  }
+}
