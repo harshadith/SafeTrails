@@ -26,10 +26,13 @@
       enable = true;
       previews = {
         web = {
-          command = ["npm" "start"];
+          command = ["npm" "start" "--prefix" "SafeTrails/tourist-safety-portal"];
           manager = "web";
-          env = { PORT = "$PORT"; };
-          cwd = "tourist-safety-portal";
+          env = {
+            PORT = "$PORT";
+            HOST = "0.0.0.0";
+            WDS_SOCKET_PORT = "$PORT";
+          };
         };
       };
     };
@@ -38,7 +41,15 @@
     workspace = {
       # Runs when a workspace is first created
       onCreate = {
-        npm-install = "cd tourist-safety-portal && npm install";
+        # Example: install JS dependencies from NPM
+        npm-install = "npm install --prefix SafeTrails/tourist-safety-portal";
+        # Open editors for the following files by default, if they exist:
+        default.openFiles = [ ".idx/dev.nix" "README.md" ];
+      };
+      # Runs when the workspace is (re)started
+      onStart = {
+        # Example: start a background task to watch and re-build backend code
+        # watch-backend = "npm run watch-backend";
       };
     };
   };
